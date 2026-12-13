@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotlight 9 / Rainbow English 9 — Vocabulary Practice</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            color: #0f172a;
+        }
+        .word-chip {
+            transition: transform 0.1s ease, background-color 0.15s ease;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .word-chip:active {
+            transform: scale(0.95);
+        }
+        .state-correct {
+            border-color: #16a34a !important;
+            background-color: #f0fdf4 !important;
+            color: #15803d !important;
+        }
+        .state-incorrect {
+            border-color: #dc2626 !important;
+            background-color: #fef2f2 !important;
+            color: #b91c1c !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen py-6 px-3 sm:px-6">
+
+    <main class="max-w-3xl mx-auto space-y-6">
+
+        <!-- ШАПКА И ДАННЫЕ УЧЕНИКА -->
+        <header class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div>
+                    <span class="inline-block px-3 py-1 text-xs font-semibold tracking-wider text-indigo-700 uppercase bg-indigo-50 rounded-full mb-2">
+                        Spotlight 9 / Rainbow English 9 • Level A2
+                    </span>
+                    <h1 class="text-2xl sm:text-3xl font-bold text-slate-900">
+                        Interactive Vocabulary Worksheet (Grade 9, Level A2)
+                    </h1>
+                    <p class="text-sm text-slate-600 mt-1">
+                        Words: <span class="font-medium text-slate-800">call, courage, invent, investigate, lie, occasion, reward, suppose</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-5 pt-5 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="sm:col-span-2">
+                    <label for="student-name" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
+                        Имя и фамилия ученика
+                    </label>
+                    <input type="text" id="student-name" placeholder="Например: Смирнов Алексей"
+                        class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <div>
+                    <label for="student-class" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
+                        Класс
+                    </label>
+                    <input type="text" id="student-class" placeholder="Например: 9А"
+                        class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+            </div>
+        </header>
+
+        <!-- ЗАДАНИЕ 1: Соедини слово и перевод -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+            <div class="mb-4">
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+                    1. Match the words with their Russian translations
+                </h2>
+                <p class="text-sm text-slate-500 mt-0.5">
+                    Соедини слово и перевод. Нажми 🔊, чтобы прослушать произношение слова.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5" id="task1-list">
+                <!-- 1. suppose -->
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col gap-2">
+                    <div class="flex items-center justify-between">
+                        <span class="font-semibold text-slate-900"><span class="text-slate-400 mr-1.5">1.</span>suppose</span>
+                        <button type="button" onclick="speakText('suppose', this)" aria-label="Listen"
+                            class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-indigo-50 text-sm cursor-pointer">🔊</button>
+                    </div>
+                    <select id="t1-q1" data-answer="полагать, предполагать"
+                        class="w-full p-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option value="">— Выбери перевод —</option>
+                        <option value="награждать, вознаграждать">награждать, вознаграждать</option>
+                        <option value="звать, звонить, кричать">звать, звонить, кричать</option>
+                        <option value="расследовать">расследовать</option>
+                        <option value="полагать, предполагать">полагать, предполагать</option>
+                        <option value="ложь; лгать">ложь; лгать</option>
+                        <option value="изобретать">изобретать</option>
+                        <option value="случай, повод">случай, повод</option>
+                        <option value="храбрость, смелость, мужество">храбрость, смелость, мужество</option>
+                    </select>
+                    <div id="t1-fb-1" class="hidden text-xs font-medium"></div>
+                </div>
+
+                <!-- 2. invent -->
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col gap-2">
+                    <div class="flex items-center justify-between">
+                        <span class="font-semibold text-slate-900"><span class="text-slate-400 mr-1.5">2.</span>invent</span>
+                        <button type="button" onclick="speakText('invent', this)" aria-label="Listen"
+                            class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-indigo-50 text-sm cursor-pointer">🔊</button>
+                    </div>
+                    <select id="t1-q2" data-answer="изобретать"
+                        class="w-full p-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option value="">— Выбери перевод —</option>
+                        <option value="случай, повод">случай, повод</option>
+                        <option value="изобретать">изобретать</option>
+                        <option value="храбрость, смелость, мужество">храбрость, смелость, мужество</option>
+                        <option value="награждать, вознаграждать">награждать, вознаграждать</option>
+                        <option value="полагать, предполагать">полагать, предполагать</option>
+                        <option value="звать, звонить, кричать">звать, звонить, кричать</option>
+                        <option value="ложь; лгать">ложь; лгать</option>
+                        <option value="расследовать">расследовать</option>
+                    </select>
+                    <div id="t1-fb-2" class="hidden text-xs font-medium"></div>
+                </div>
+
+                <!-- 3. occasion -->
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col gap-2">
+                    <div class="flex items-center justify-between">
+                        <span class="font-semibold text-slate-900"><span class="text-slate-400 mr-1.5">3.</span>occasion</span>
+                        <button type="button" onclick="speakText('occasion', this)" aria-label="Listen"
+                            class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-indigo-50 text-sm cursor-pointer">🔊</button>
+                    </div>
+                    <select id="t1-q3" data-answer="случай, повод"
+                        class="w-full p-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option value="">— Выбери перевод —</option>
+                        <option value="ложь; лгать">ложь; лгать</option>
+                        <option value="расследовать">расследовать</option>
+                        <option value="награждать, вознаграждать">награждать, вознаграждать</option>
+                        <option value="случай, повод">случай, повод</option>
+                        <option value="храбрость, смелость, мужество">храбрость, смелость, мужество</option>
+                        <option value="изобретать">изобретать</option>
+                        <option value="полагать, предполагать">полагать, предполагать</option>
+                        <option value="звать, звонить, кричать">звать, звонить, кричать</option>
+                    </select>
+                    <div id="t1-fb-3" class="hidden text-xs font-medium"></div>
+                </div>
+
+                <!-- 4. courage -->
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col gap-2">
+                    <div class="flex items-center justify-between">
+                        <span class="font-semibold text-slate-900"><span class="text-slate-400 mr-1.5">4.</span>courage</span>
+                        <button type="button" onclick="speakText('courage', this)" aria-label="Listen"
+                            class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-indigo-50 text-sm cursor-pointer">🔊</button>
+                    </div>
+                    <select id="t1-q4" data-answer="храбрость, смелость, мужество"
+                        class="w-full p-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option value="">— Выбери перевод —</option>
+                        <option value="звать, звонить, кричать">звать, звонить, кричать</option>
+                        <option value="полагать, предполагать">полагать, предполагать</option>
+                        <option value="храбрость, смелость, мужество">храбрость, смелость, мужество</option>
+                        <option value="изобретать">изобретать</option>
+                        <option value="расследовать">расследовать</option>
+                        <option value="случай, повод">случай, повод</option>
+                        <option value="ложь; лгать">ложь; лгать</option>
+                        <option value="награждать, вознаграждать">награждать, вознаграждать</option>
+                    </select>
+                    <div id="t1-fb-4" class="hidden text-xs font-medium"></div>
+                </div>
+
+                <!-- 5. investigate -->
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col gap-2">
+                    <div class="flex items-center justify-between">
+                        <span class="font-semibold text-slate-900"><span class="text-slate-400 mr-1.5">5.</span>investigate</span>
+                        <button type="button" onclick="speakText('investigate', this)" aria-label="Listen"
+                            class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-indigo-50 text-sm cursor-pointer">🔊</button>
+                    </div>
+                    <select id="t1-q5" data-answer="расследовать"
+                        class="w-full p-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option value="">— Выбери перевод —</option>
+                        <option value="изобретать">изобретать</option>
+                        <option value="награждать, вознаграждать">награждать, вознаграждать</option>
+                        <option value="полагать, предполагать">полагать, предполагать</option>
+                        <option value="расследовать">расследовать</option>
+                        <option value="звать, звонить, кричать">звать, звонить, кричать</option>
+                        <option value="храбрость, смелость, мужество">храбрость, смелость, мужество</option>
+                        <option value="случай, повод">случай, повод</option>
+                        <option value="ложь; лгать">ложь; лгать</option>
+                    </select>
+                    <div id="t1-fb-5" class="hidden text-xs font-medium"></div>
+                </div>
+
+                <!-- 6. call -->
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col gap-2">
+                    <div class="flex items-center justify-between">
+                        <span class="font-semibold text-slate-900"><span class="text-slate-400 mr-1.5">6.</span>call</span>
+                        <button type="button" onclick="speakText('call', this)" aria-label="Listen"
+                            class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-indigo-50 text-sm cursor-pointer">🔊</button>
+                    </div>
+                    <select id="t1-q6" data-answer="звать, звонить, кричать"
+                        class="w-full p-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option value="">— Выбери перевод —</option>
+                        <option value="храбрость, смелость, мужество">храбрость, смелость, мужество</option>
+                        <option value="ложь; лгать">ложь; лгать</option>
+                        <option value="случай, повод">случай, повод</option>
+                        <option value="изобретать">изобретать</option>
+                        <option value="награждать, вознаграждать">награждать, вознаграждать</option>
+                        <option value="звать, звонить, кричать">звать, звонить, кричать</option>
+                        <option value="расследовать">расследовать</option>
+                        <option value="полагать, предполагать">полагать, предполагать</option>
+                    </select>
+                    <div id="t1-fb-6" class="hidden text-xs font-medium"></div>
+                </div>
+
+                <!-- 7. reward -->
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col gap-2">
+                    <div class="flex items-center justify-between">
+                        <span class="font-semibold text-slate-900"><span class="text-slate-400 mr-1.5">7.</span>reward</span>
+                        <button type="button" onclick="speakText('reward', this)" aria-label="Listen"
+                            class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-indigo-50 text-sm cursor-pointer">🔊</button>
+                    </div>
+                    <select id="t1-q7" data-answer="награждать, вознаграждать"
+                        class="w-full p-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option value="">— Выбери перевод —</option>
+                        <option value="полагать, предполагать">полагать, предполагать</option>
+                        <option value="расследовать">расследовать</option>
+                        <option value="звать, звонить, кричать">звать, звонить, кричать</option>
+                        <option value="ложь; лгать">ложь; лгать</option>
+                        <option value="храбрость, смелость, мужество">храбрость, смелость, мужество</option>
+                        <option value="награждать, вознаграждать">награждать, вознаграждать</option>
+                        <option value="изобретать">изобретать</option>
+                        <option value="случай, повод">случай, повод</option>
+                    </select>
+                    <div id="t1-fb-7" class="hidden text-xs font-medium"></div>
+                </div>
+
+                <!-- 8. lie -->
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col gap-2">
+                    <div class="flex items-center justify-between">
+                        <span class="font-semibold text-slate-900"><span class="text-slate-400 mr-1.5">8.</span>lie</span>
+                        <button type="button" onclick="speakText('lie', this)" aria-label="Listen"
+                            class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-indigo-50 text-sm cursor-pointer">🔊</button>
+                    </div>
+                    <select id="t1-q8" data-answer="ложь; лгать"
+                        class="w-full p-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option value="">— Выбери перевод —</option>
+                        <option value="расследовать">расследовать</option>
+                        <option value="случай, повод">случай, повод</option>
+                        <option value="полагать, предполагать">полагать, предполагать</option>
+                        <option value="ложь; лгать">ложь; лгать</option>
+                        <option value="награждать, вознаграждать">награждать, вознаграждать</option>
+                        <option value="изобретать">изобретать</option>
+                        <option value="звать, звонить, кричать">звать, звонить, кричать</option>
+                        <option value="храбрость, смелость, мужество">храбрость, смелость, мужество</option>
+                    </select>
+                    <div id="t1-fb-8" class="hidden text-xs font-medium"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ЗАДАНИЕ 2: Заполни пропуски -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+            <div class="mb-4">
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+                    2. Complete the sentences with the words from the box
+                </h2>
+                <p class="text-sm text-slate-500 mt-0.5">
+                    Заполни пропуски правильными словами из рамки. Поставь глаголы в нужную форму.
+                </p>
+            </div>
+
+            <!-- Word Bank -->
+            <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-4 mb-5">
+                <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 mb-2">Word Bank:</div>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 bg-white border border-indigo-200 rounded-lg text-sm font-semibold text-slate-800">reward</span>
+                    <span class="px-3 py-1 bg-white border border-indigo-200 rounded-lg text-sm font-semibold text-slate-800">lie (x2)</span>
+                    <span class="px-3 py-1 bg-white border border-indigo-200 rounded-lg text-sm font-semibold text-slate-800">suppose</span>
+                    <span class="px-3 py-1 bg-white border border-indigo-200 rounded-lg text-sm font-semibold text-slate-800">call</span>
+                    <span class="px-3 py-1 bg-white border border-indigo-200 rounded-lg text-sm font-semibold text-slate-800">investigate</span>
+                    <span class="px-3 py-1 bg-white border border-indigo-200 rounded-lg text-sm font-semibold text-slate-800">courage</span>
+                    <span class="px-3 py-1 bg-white border border-indigo-200 rounded-lg text-sm font-semibold text-slate-800">invent</span>
+                    <span class="px-3 py-1 bg-white border border-indigo-200 rounded-lg text-sm font-semibold text-slate-800">occasion</span>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Sentence 1 -->
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div class="text-base text-slate-800 leading-relaxed">
+                            <span class="font-semibold text-slate-400 mr-1.5">1.</span>
+                            My birthday is a very special
+                            <input type="text" id="t2-q1" data-answer="occasion" autocomplete="off" spellcheck="false" placeholder="..."
+                                class="mx-1.5 px-3 py-1 w-36 text-center font-medium bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            for me and my family.
+                        </div>
+                        <button type="button" onclick="toggleHint('t2-hint-1')"
+                            class="self-start sm:self-center shrink-0 px-2.5 py-1.5 text-xs font-medium text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-lg cursor-pointer">
+                            💡 Подсказка
+                        </button>
+                    </div>
+                    <div id="t2-hint-1" class="hidden mt-2 p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900">
+                        Существительное в единственном числе (особый случай / повод).
+                    </div>
+                    <div id="t2-fb-1" class="hidden text-xs font-medium mt-2"></div>
+                </div>
+
+                <!-- Sentence 2 -->
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div class="text-base text-slate-800 leading-relaxed">
+                            <span class="font-semibold text-slate-400 mr-1.5">2.</span>
+                            Alexander Bell
+                            <input type="text" id="t2-q2" data-answer="invented" autocomplete="off" spellcheck="false" placeholder="..."
+                                class="mx-1.5 px-3 py-1 w-36 text-center font-medium bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            the telephone in 1876.
+                        </div>
+                        <button type="button" onclick="toggleHint('t2-hint-2')"
+                            class="self-start sm:self-center shrink-0 px-2.5 py-1.5 text-xs font-medium text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-lg cursor-pointer">
+                            💡 Подсказка
+                        </button>
+                    </div>
+                    <div id="t2-hint-2" class="hidden mt-2 p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900">
+                        Глагол в Past Simple (действие в 1876 году, правильный глагол + -ed).
+                    </div>
+                    <div id="t2-fb-2" class="hidden text-xs font-medium mt-2"></div>
+                </div>
+
+                <!-- Sentence 3 -->
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div class="text-base text-slate-800 leading-relaxed">
+                            <span class="font-semibold text-slate-400 mr-1.5">3.</span>
+                            You shouldn't
+                            <input type="text" id="t2-q3" data-answer="lie" autocomplete="off" spellcheck="false" placeholder="..."
+                                class="mx-1.5 px-3 py-1 w-36 text-center font-medium bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            to your parents; it’s better to tell the truth.
+                        </div>
+                        <button type="button" onclick="toggleHint('t2-hint-3')"
+                            class="self-start sm:self-center shrink-0 px-2.5 py-1.5 text-xs font-medium text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-lg cursor-pointer">
+                            💡 Подсказка
+                        </button>
+                    </div>
+                    <div id="t2-hint-3" class="hidden mt-2 p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900">
+                        Начальная форма глагола (инфинитив без to) после модального глагола shouldn't.
+                    </div>
+                    <div id="t2-fb-3" class="hidden text-xs font-medium mt-2"></div>
+                </div>
+
+                <!-- Sentence 4 -->
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div class="text-base text-slate-800 leading-relaxed">
+                            <span class="font-semibold text-slate-400 mr-1.5">4.</span>
+                            The police are
+                            <input type="text" id="t2-q4" data-answer="investigating" autocomplete="off" spellcheck="false" placeholder="..."
+                                class="mx-1.5 px-3 py-1 w-36 text-center font-medium bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            a strange crime in our town.
+                        </div>
+                        <button type="button" onclick="toggleHint('t2-hint-4')"
+                            class="self-start sm:self-center shrink-0 px-2.5 py-1.5 text-xs font-medium text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-lg cursor-pointer">
+                            💡 Подсказка
+                        </button>
+                    </div>
+                    <div id="t2-hint-4" class="hidden mt-2 p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900">
+                        Present Continuous: после are нужен глагол с окончанием -ing (не забудь убрать немую -e).
+                    </div>
+                    <div id="t2-fb-4" class="hidden text-xs font-medium mt-2"></div>
+                </div>
+
+                <!-- Sentence 5 -->
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div class="text-base text-slate-800 leading-relaxed">
+                            <span class="font-semibold text-slate-400 mr-1.5">5.</span>
+                            Her name is Alexandra, but her friends
+                            <input type="text" id="t2-q5" data-answer="call" autocomplete="off" spellcheck="false" placeholder="..."
+                                class="mx-1.5 px-3 py-1 w-36 text-center font-medium bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            her Sasha.
+                        </div>
+                        <button type="button" onclick="toggleHint('t2-hint-5')"
+                            class="self-start sm:self-center shrink-0 px-2.5 py-1.5 text-xs font-medium text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-lg cursor-pointer">
+                            💡 Подсказка
+                        </button>
+                    </div>
+                    <div id="t2-hint-5" class="hidden mt-2 p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900">
+                        Present Simple, множественное число (friends) — начальная форма глагола.
+                    </div>
+                    <div id="t2-fb-5" class="hidden text-xs font-medium mt-2"></div>
+                </div>
+
+                <!-- Sentence 6 -->
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div class="text-base text-slate-800 leading-relaxed">
+                            <span class="font-semibold text-slate-400 mr-1.5">6.</span>
+                            The school will
+                            <input type="text" id="t2-q6" data-answer="reward" autocomplete="off" spellcheck="false" placeholder="..."
+                                class="mx-1.5 px-3 py-1 w-36 text-center font-medium bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            the winners with nice prizes.
+                        </div>
+                        <button type="button" onclick="toggleHint('t2-hint-6')"
+                            class="self-start sm:self-center shrink-0 px-2.5 py-1.5 text-xs font-medium text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-lg cursor-pointer">
+                            💡 Подсказка
+                        </button>
+                    </div>
+                    <div id="t2-hint-6" class="hidden mt-2 p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900">
+                        Future Simple: после will ставится начальная форма глагола.
+                    </div>
+                    <div id="t2-fb-6" class="hidden text-xs font-medium mt-2"></div>
+                </div>
+
+                <!-- Sentence 7 -->
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div class="text-base text-slate-800 leading-relaxed">
+                            <span class="font-semibold text-slate-400 mr-1.5">7.</span>
+                            It takes a lot of
+                            <input type="text" id="t2-q7" data-answer="courage" autocomplete="off" spellcheck="false" placeholder="..."
+                                class="mx-1.5 px-3 py-1 w-36 text-center font-medium bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            to jump with a parachute.
+                        </div>
+                        <button type="button" onclick="toggleHint('t2-hint-7')"
+                            class="self-start sm:self-center shrink-0 px-2.5 py-1.5 text-xs font-medium text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-lg cursor-pointer">
+                            💡 Подсказка
+                        </button>
+                    </div>
+                    <div id="t2-hint-7" class="hidden mt-2 p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900">
+                        Неисчисляемое существительное (храбрость, смелость).
+                    </div>
+                    <div id="t2-fb-7" class="hidden text-xs font-medium mt-2"></div>
+                </div>
+
+                <!-- Sentence 8 -->
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div class="text-base text-slate-800 leading-relaxed">
+                            <span class="font-semibold text-slate-400 mr-1.5">8.</span>
+                            We are
+                            <input type="text" id="t2-q8" data-answer="supposed" autocomplete="off" spellcheck="false" placeholder="..."
+                                class="mx-1.5 px-3 py-1 w-36 text-center font-medium bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            to finish our homework by Monday.
+                        </div>
+                        <button type="button" onclick="toggleHint('t2-hint-8')"
+                            class="self-start sm:self-center shrink-0 px-2.5 py-1.5 text-xs font-medium text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-lg cursor-pointer">
+                            💡 Подсказка
+                        </button>
+                    </div>
+                    <div id="t2-hint-8" class="hidden mt-2 p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900">
+                        Устойчивая конструкция be supposed to do something (нужна форма с окончанием -ed).
+                    </div>
+                    <div id="t2-fb-8" class="hidden text-xs font-medium mt-2"></div>
+                </div>
+
+                <!-- Sentence 9 -->
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div class="text-base text-slate-800 leading-relaxed">
+                            <span class="font-semibold text-slate-400 mr-1.5">9.</span>
+                            Don’t believe him — he often tells
+                            <input type="text" id="t2-q9" data-answer="lies" autocomplete="off" spellcheck="false" placeholder="..."
+                                class="mx-1.5 px-3 py-1 w-36 text-center font-medium bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">.
+                        </div>
+                        <button type="button" onclick="toggleHint('t2-hint-9')"
+                            class="self-start sm:self-center shrink-0 px-2.5 py-1.5 text-xs font-medium text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-lg cursor-pointer">
+                            💡 Подсказка
+                        </button>
+                    </div>
+                    <div id="t2-hint-9" class="hidden mt-2 p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900">
+                        Существительное во множественном числе в выражении tell lies (говорить неправду).
+                    </div>
+                    <div id="t2-fb-9" class="hidden text-xs font-medium mt-2"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ЗАДАНИЕ 3: Перефразируй предложения -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+            <div class="mb-4">
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+                    3. Paraphrase the sentences by replacing the bold words with the new vocabulary
+                </h2>
+                <p class="text-sm text-slate-500 mt-0.5">
+                    Перефразируй предложения полностью, заменив выделенное слово на новое.
+                </p>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Paraphrase 1 -->
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="text-base text-slate-800 mb-2">
+                        <span class="font-semibold text-slate-400 mr-1.5">1.</span>
+                        We bought a big cake for this special <strong class="text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded">day</strong>.
+                    </div>
+                    <input type="text" id="t3-q1" data-answers="We bought a big cake for this special occasion." autocomplete="off" spellcheck="false"
+                        placeholder="Напиши предложение целиком..."
+                        class="w-full px-3.5 py-2.5 text-sm sm:text-base bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <div id="t3-fb-1" class="hidden text-xs sm:text-sm font-medium mt-2"></div>
+                </div>
+
+                <!-- Paraphrase 2 -->
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="text-base text-slate-800 mb-2">
+                        <span class="font-semibold text-slate-400 mr-1.5">2.</span>
+                        The police are <strong class="text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded">looking into</strong> this crime very carefully.
+                    </div>
+                    <input type="text" id="t3-q2" data-answers="The police are investigating this crime very carefully." autocomplete="off" spellcheck="false"
+                        placeholder="Напиши предложение целиком..."
+                        class="w-full px-3.5 py-2.5 text-sm sm:text-base bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <div id="t3-fb-2" class="hidden text-xs sm:text-sm font-medium mt-2"></div>
+                </div>
+
+                <!-- Paraphrase 3 -->
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="text-base text-slate-800 mb-2">
+                        <span class="font-semibold text-slate-400 mr-1.5">3.</span>
+                        He <strong class="text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded">shouted</strong> to the bus driver to stop.
+                    </div>
+                    <input type="text" id="t3-q3" data-answers="He called to the bus driver to stop." autocomplete="off" spellcheck="false"
+                        placeholder="Напиши предложение целиком..."
+                        class="w-full px-3.5 py-2.5 text-sm sm:text-base bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <div id="t3-fb-3" class="hidden text-xs sm:text-sm font-medium mt-2"></div>
+                </div>
+
+                <!-- Paraphrase 4 -->
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="text-base text-slate-800 mb-2">
+                        <span class="font-semibold text-slate-400 mr-1.5">4.</span>
+                        Never <strong class="text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded">say things that are not true</strong> to your best friend.
+                    </div>
+                    <input type="text" id="t3-q4" data-answers="Never lie to your best friend.|Never tell lies to your best friend." autocomplete="off" spellcheck="false"
+                        placeholder="Напиши предложение целиком..."
+                        class="w-full px-3.5 py-2.5 text-sm sm:text-base bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <div id="t3-fb-4" class="hidden text-xs sm:text-sm font-medium mt-2"></div>
+                </div>
+
+                <!-- Paraphrase 5 -->
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="text-base text-slate-800 mb-2">
+                        <span class="font-semibold text-slate-400 mr-1.5">5.</span>
+                        The boy showed great <strong class="text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded">bravery</strong> when he saved the little dog.
+                    </div>
+                    <input type="text" id="t3-q5" data-answers="The boy showed great courage when he saved the little dog." autocomplete="off" spellcheck="false"
+                        placeholder="Напиши предложение целиком..."
+                        class="w-full px-3.5 py-2.5 text-sm sm:text-base bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <div id="t3-fb-5" class="hidden text-xs sm:text-sm font-medium mt-2"></div>
+                </div>
+
+                <!-- Paraphrase 6 -->
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="text-base text-slate-800 mb-2">
+                        <span class="font-semibold text-slate-400 mr-1.5">6.</span>
+                        Who <strong class="text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded">made</strong> the first computer?
+                    </div>
+                    <input type="text" id="t3-q6" data-answers="Who invented the first computer?" autocomplete="off" spellcheck="false"
+                        placeholder="Напиши предложение целиком..."
+                        class="w-full px-3.5 py-2.5 text-sm sm:text-base bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <div id="t3-fb-6" class="hidden text-xs sm:text-sm font-medium mt-2"></div>
+                </div>
+
+                <!-- Paraphrase 7 -->
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="text-base text-slate-800 mb-2">
+                        <span class="font-semibold text-slate-400 mr-1.5">7.</span>
+                        The teacher <strong class="text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded">gave a prize to</strong> the best student in the class.
+                    </div>
+                    <input type="text" id="t3-q7" data-answers="The teacher rewarded the best student in the class." autocomplete="off" spellcheck="false"
+                        placeholder="Напиши предложение целиком..."
+                        class="w-full px-3.5 py-2.5 text-sm sm:text-base bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <div id="t3-fb-7" class="hidden text-xs sm:text-sm font-medium mt-2"></div>
+                </div>
+
+                <!-- Paraphrase 8 -->
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="text-base text-slate-800 mb-2">
+                        <span class="font-semibold text-slate-400 mr-1.5">8.</span>
+                        I <strong class="text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded">think</strong> the train will come on time.
+                    </div>
+                    <input type="text" id="t3-q8" data-answers="I suppose the train will come on time." autocomplete="off" spellcheck="false"
+                        placeholder="Напиши предложение целиком..."
+                        class="w-full px-3.5 py-2.5 text-sm sm:text-base bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <div id="t3-fb-8" class="hidden text-xs sm:text-sm font-medium mt-2"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ЗАДАНИЕ 4: Поставь слова в правильном порядке -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+            <div class="mb-4">
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+                    4. Put the words in the correct order to make sentences
+                </h2>
+                <p class="text-sm text-slate-500 mt-0.5">
+                    Поставь слова в правильном порядке. Нажимай на слова внизу, чтобы собрать предложение (нажатие на слово в рамке возвращает его обратно).
+                </p>
+            </div>
+
+            <div id="task4-list" class="space-y-5">
+                <!-- Генерируется аккуратно при инициализации -->
+            </div>
+        </section>
+
+        <!-- КНОПКИ ПРОВЕРКИ И СБРОСА -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button type="button" id="btn-check" onclick="checkWorksheet()"
+                class="w-full sm:w-auto px-8 py-3.5 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-semibold rounded-xl shadow-sm transition cursor-pointer text-base">
+                Проверить ответы
+            </button>
+            <button type="button" id="btn-reset" onclick="resetWorksheet()"
+                class="w-full sm:w-auto px-6 py-3.5 bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-700 font-semibold rounded-xl transition cursor-pointer text-base">
+                Начать заново
+            </button>
+        </div>
+
+        <!-- ПАНЕЛЬ ИТОГОВЫХ РЕЗУЛЬТАТОВ (скрыта до нажатия «Проверить ответы») -->
+        <section id="results-box" class="hidden bg-white rounded-2xl shadow-md border-2 border-indigo-500 p-5 sm:p-6 mb-10">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <div id="res-student-tag" class="inline-block px-3 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-semibold mb-1.5">
+                        Ученик • 9 класс
+                    </div>
+                    <h2 class="text-xl font-bold text-slate-900">Результат проверки</h2>
+                    <p id="res-comment" class="text-sm text-slate-600 mt-1"></p>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <div class="text-center bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-200">
+                        <div class="text-xs text-slate-500 uppercase font-semibold">Баллы</div>
+                        <div id="res-score" class="text-xl font-bold text-slate-900">0 / 33</div>
+                        <div id="res-percent" class="text-xs font-medium text-slate-500">0%</div>
+                    </div>
+                    <div id="res-grade-card" class="text-center px-5 py-2.5 rounded-xl border font-bold">
+                        <div class="text-xs uppercase opacity-80">Оценка</div>
+                        <div id="res-grade" class="text-3xl">5</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-4 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-slate-50 p-3.5 rounded-xl">
+                <div id="teacher-summary-text" class="text-xs font-mono text-slate-700 break-all"></div>
+                <button type="button" id="btn-copy" onclick="copyReport()"
+                    class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold rounded-xl transition cursor-pointer">
+                    <span id="copy-btn-text">Скопировать результат для учителя</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Данные для Задания 4 (порядок слов)
+        var task4Items = [
+            {
+                id: 1,
+                words: ["back", "evening", "I", "you", "in", "will", "call", "the", "."],
+                correct: "I will call you back in the evening."
+            },
+            {
+                id: 2,
+                words: ["with", "good", "They", "work", "rewarded", "were", "prizes", "for", "their", "."],
+                correct: "They were rewarded with prizes for their good work."
+            },
+            {
+                id: 3,
+                words: ["courage", "the", "tell", "takes", "truth", "It", "to", "."],
+                correct: "It takes courage to tell the truth."
+            },
+            {
+                id: 4,
+                words: ["not", "easy", "story", "This", "investigate", "is", "to", "."],
+                correct: "This story is not easy to investigate."
+            },
+            {
+                id: 5,
+                words: ["this", "leave", "can", "later", "We", "occasion", "a", "little", "on", "."],
+                correct: "We can leave a little later on this occasion."
+            },
+            {
+                id: 6,
+                words: ["was", "When", "radio", "invented", "the", "?"],
+                correct: "When was the radio invented?"
+            },
+            {
+                id: 7,
+                words: ["never", "honest", "very", "is", "and", "lies", "John", "."],
+                correct: "John is very honest and never lies."
+            },
+            {
+                id: 8,
+                words: ["supposed", "Friday", "We", "finish", "by", "were", "work", "to", "the", "."],
+                correct: "We were supposed to finish the work by Friday."
+            }
+        ];
+
+        // Хранит выбранные индексы слов для каждого предложения в Задании 4
+        var selectedOrderState = {};
+        var reportString = "";
+
+        // Озвучивание текста через Web Speech API
+        function speakText(text, btn) {
+            if (!("speechSynthesis" in window)) {
+                return;
+            }
+            window.speechSynthesis.cancel();
+            var utter = new SpeechSynthesisUtterance(text);
+            var voices = window.speechSynthesis.getVoices();
+            for (var i = 0; i < voices.length; i++) {
+                if (voices[i].lang === "en-US" || voices[i].lang === "en-GB") {
+                    utter.voice = voices[i];
+                    break;
+                }
+            }
+            utter.lang = "en-US";
+            utter.rate = 0.92;
+            if (btn) {
+                btn.classList.add("bg-indigo-100", "text-indigo-700");
+                utter.onend = function () {
+                    btn.classList.remove("bg-indigo-100", "text-indigo-700");
+                };
+            }
+            window.speechSynthesis.speak(utter);
+        }
+
+        // Показ/скрытие подсказки в Задании 2
+        function toggleHint(id) {
+            var el = document.getElementById(id);
+            if (el) {
+                el.classList.toggle("hidden");
+            }
+        }
+
+        // Построение интерфейса Задания 4 через безопасные DOM-методы
+        function buildTask4() {
+            var container = document.getElementById("task4-list");
+            container.innerHTML = "";
+
+            for (var i = 0; i < task4Items.length; i++) {
+                var item = task4Items[i];
+                selectedOrderState[item.id] = [];
+
+                var card = document.createElement("div");
+                card.className = "p-4 rounded-xl bg-slate-50 border border-slate-200";
+
+                var headerRow = document.createElement("div");
+                headerRow.className = "flex items-center justify-between mb-2";
+
+                var titleSpan = document.createElement("span");
+                titleSpan.className = "text-sm font-bold text-slate-500";
+                titleSpan.textContent = "Предложение " + item.id;
+
+                var clearBtn = document.createElement("button");
+                clearBtn.type = "button";
+                clearBtn.className = "text-xs text-slate-500 hover:text-indigo-600 underline cursor-pointer";
+                clearBtn.textContent = "Сбросить";
+                clearBtn.setAttribute("data-qid", item.id);
+                clearBtn.onclick = function () {
+                    var qid = parseInt(this.getAttribute("data-qid"), 10);
+                    selectedOrderState[qid] = [];
+                    refreshTask4Slot(qid);
+                };
+
+                headerRow.appendChild(titleSpan);
+                headerRow.appendChild(clearBtn);
+
+                var slotBox = document.createElement("div");
+                slotBox.id = "t4-slot-" + item.id;
+                slotBox.className = "min-h-[50px] p-2.5 mb-3 bg-white border-2 border-dashed border-slate-300 rounded-xl flex flex-wrap items-center gap-1.5";
+
+                var bankBox = document.createElement("div");
+                bankBox.id = "t4-bank-" + item.id;
+                bankBox.className = "flex flex-wrap gap-2";
+
+                for (var w = 0; w < item.words.length; w++) {
+                    var chip = document.createElement("button");
+                    chip.type = "button";
+                    chip.id = "t4-chip-" + item.id + "-" + w;
+                    chip.className = "word-chip px-3 py-1.5 bg-white hover:bg-indigo-50 border border-slate-300 rounded-lg text-sm font-medium text-slate-800 cursor-pointer";
+                    chip.textContent = item.words[w];
+                    chip.setAttribute("data-qid", item.id);
+                    chip.setAttribute("data-widx", w);
+                    chip.onclick = function () {
+                        var qid = parseInt(this.getAttribute("data-qid"), 10);
+                        var widx = parseInt(this.getAttribute("data-widx"), 10);
+                        toggleWordInSentence(qid, widx);
+                    };
+                    bankBox.appendChild(chip);
+                }
+
+                var fbBox = document.createElement("div");
+                fbBox.id = "t4-fb-" + item.id;
+                fbBox.className = "hidden text-xs sm:text-sm font-medium mt-2.5";
+
+                card.appendChild(headerRow);
+                card.appendChild(slotBox);
+                card.appendChild(bankBox);
+                card.appendChild(fbBox);
+                container.appendChild(card);
+
+                refreshTask4Slot(item.id);
+            }
+        }
+
+        function toggleWordInSentence(qid, widx) {
+            var arr = selectedOrderState[qid];
+            var foundIdx = arr.indexOf(widx);
+            if (foundIdx === -1) {
+                arr.push(widx);
+            } else {
+                arr.splice(foundIdx, 1);
+            }
+            refreshTask4Slot(qid);
+        }
+
+        function refreshTask4Slot(qid) {
+            var item = null;
+            for (var i = 0; i < task4Items.length; i++) {
+                if (task4Items[i].id === qid) {
+                    item = task4Items[i];
+                    break;
+                }
+            }
+            var slotBox = document.getElementById("t4-slot-" + qid);
+            var arr = selectedOrderState[qid];
+            slotBox.innerHTML = "";
+
+            if (arr.length === 0) {
+                var placeholder = document.createElement("span");
+                placeholder.className = "text-xs text-slate-400 italic";
+                placeholder.textContent = "Нажимай на слова ниже, чтобы собрать предложение...";
+                slotBox.appendChild(placeholder);
+            } else {
+                for (var j = 0; j < arr.length; j++) {
+                    var wordIndex = arr[j];
+                    var placedChip = document.createElement("button");
+                    placedChip.type = "button";
+                    placedChip.className = "word-chip px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-medium cursor-pointer";
+                    placedChip.textContent = item.words[wordIndex];
+                    placedChip.setAttribute("data-qid", qid);
+                    placedChip.setAttribute("data-widx", wordIndex);
+                    placedChip.onclick = function () {
+                        var q = parseInt(this.getAttribute("data-qid"), 10);
+                        var w = parseInt(this.getAttribute("data-widx"), 10);
+                        toggleWordInSentence(q, w);
+                    };
+                    slotBox.appendChild(placedChip);
+                }
+            }
+
+            for (var k = 0; k < item.words.length; k++) {
+                var bankChip = document.getElementById("t4-chip-" + qid + "-" + k);
+                if (arr.indexOf(k) !== -1) {
+                    bankChip.classList.add("opacity-30", "pointer-events-none");
+                } else {
+                    bankChip.classList.remove("opacity-30", "pointer-events-none");
+                }
+            }
+        }
+
+        // Нормализация текста для сравнения предложений
+        function normalizeText(str) {
+            return str
+                .trim()
+                .toLowerCase()
+                .replace(/\s+/g, " ")
+                .replace(/\s+([?.!,])/g, "$1")
+                .replace(/[’‘]/g, "'");
+        }
+
+        // Проверка всех заданий
+        function checkWorksheet() {
+            var score = 0;
+            var total = 33; // 8 + 9 + 8 + 8
+
+            // 1. Проверка Задания 1 (8 баллов)
+            for (var i = 1; i <= 8; i++) {
+                var sel = document.getElementById("t1-q" + i);
+                var fb = document.getElementById("t1-fb-" + i);
+                var expected = sel.getAttribute("data-answer");
+
+                sel.classList.remove("state-correct", "state-incorrect");
+                fb.classList.remove("hidden", "text-emerald-700", "text-rose-700");
+
+                if (sel.value === expected) {
+                    score++;
+                    sel.classList.add("state-correct");
+                    fb.textContent = "✓ Верно!";
+                    fb.classList.add("text-emerald-700");
+                } else {
+                    sel.classList.add("state-incorrect");
+                    fb.innerHTML = "✕ Правильный перевод: <strong>" + expected + "</strong>";
+                    fb.classList.add("text-rose-700");
+                }
+            }
+
+            // 2. Проверка Задания 2 (9 баллов)
+            for (var j = 1; j <= 9; j++) {
+                var inp = document.getElementById("t2-q" + j);
+                var fb2 = document.getElementById("t2-fb-" + j);
+                var ans2 = inp.getAttribute("data-answer").toLowerCase();
+                var user2 = inp.value.trim().toLowerCase();
+
+                inp.classList.remove("state-correct", "state-incorrect");
+                fb2.classList.remove("hidden", "text-emerald-700", "text-rose-700");
+
+                if (user2 === ans2) {
+                    score++;
+                    inp.classList.add("state-correct");
+                    fb2.textContent = "✓ Верно!";
+                    fb2.classList.add("text-emerald-700");
+                } else {
+                    inp.classList.add("state-incorrect");
+                    fb2.innerHTML = "✕ Правильное слово: <strong>" + ans2 + "</strong>";
+                    fb2.classList.add("text-rose-700");
+                }
+            }
+
+            // 3. Проверка Задания 3 (8 баллов)
+            for (var k = 1; k <= 8; k++) {
+                var inp3 = document.getElementById("t3-q" + k);
+                var fb3 = document.getElementById("t3-fb-" + k);
+                var variants = inp3.getAttribute("data-answers").split("|");
+                var userNorm = normalizeText(inp3.value);
+                var userNoPunct = userNorm.replace(/[?.!]$/, "");
+
+                var matched = false;
+                for (var v = 0; v < variants.length; v++) {
+                    var varNorm = normalizeText(variants[v]);
+                    var varNoPunct = varNorm.replace(/[?.!]$/, "");
+                    if (userNorm === varNorm || (userNoPunct.length > 0 && userNoPunct === varNoPunct)) {
+                        matched = true;
+                        break;
+                    }
+                }
+
+                inp3.classList.remove("state-correct", "state-incorrect");
+                fb3.classList.remove("hidden", "text-emerald-700", "text-rose-700");
+
+                var speakSample = variants[0];
+                var safeSpeak = speakSample.replace(/'/g, "\\'");
+
+                if (matched) {
+                    score++;
+                    inp3.classList.add("state-correct");
+                    fb3.innerHTML = "<span class='text-emerald-700'>✓ Отлично!</span> " +
+                        "<button type='button' onclick=\"speakText('" + safeSpeak + "', this)\" class='ml-2 px-2 py-0.5 bg-white border border-emerald-200 rounded text-xs text-emerald-800 cursor-pointer'>🔊 Прослушать</button>";
+                } else {
+                    inp3.classList.add("state-incorrect");
+                    var displayAns = variants.join(" / ");
+                    fb3.innerHTML = "<span class='text-rose-700'>✕ Правильный вариант: <strong>" + displayAns + "</strong></span> " +
+                        "<button type='button' onclick=\"speakText('" + safeSpeak + "', this)\" class='ml-2 px-2 py-0.5 bg-white border border-rose-200 rounded text-xs text-rose-800 cursor-pointer'>🔊 Прослушать</button>";
+                }
+            }
+
+            // 4. Проверка Задания 4 (8 баллов)
+            for (var m = 0; m < task4Items.length; m++) {
+                var item4 = task4Items[m];
+                var slot4 = document.getElementById("t4-slot-" + item4.id);
+                var fb4 = document.getElementById("t4-fb-" + item4.id);
+                var chosen = selectedOrderState[item4.id];
+                var builtWords = [];
+                for (var c = 0; c < chosen.length; c++) {
+                    builtWords.push(item4.words[chosen[c]]);
+                }
+                var builtSentence = builtWords.join(" ").replace(/\s+([?.!])/g, "$1");
+
+                slot4.classList.remove("state-correct", "state-incorrect", "border-dashed");
+                fb4.classList.remove("hidden", "text-emerald-700", "text-rose-700");
+
+                var safeSpeak4 = item4.correct.replace(/'/g, "\\'");
+
+                if (builtSentence === item4.correct) {
+                    score++;
+                    slot4.classList.add("state-correct");
+                    fb4.innerHTML = "<span class='text-emerald-700'>✓ Правильный порядок слов!</span> " +
+                        "<button type='button' onclick=\"speakText('" + safeSpeak4 + "', this)\" class='ml-2 px-2 py-0.5 bg-white border border-emerald-200 rounded text-xs text-emerald-800 cursor-pointer'>🔊 Прослушать</button>";
+                } else {
+                    slot4.classList.add("state-incorrect");
+                    fb4.innerHTML = "<span class='text-rose-700'>✕ Правильное предложение: <strong>" + item4.correct + "</strong></span> " +
+                        "<button type='button' onclick=\"speakText('" + safeSpeak4 + "', this)\" class='ml-2 px-2 py-0.5 bg-white border border-rose-200 rounded text-xs text-rose-800 cursor-pointer'>🔊 Прослушать</button>";
+                }
+            }
+
+            // Подсчёт процентов и школьной оценки
+            var percent = Math.round((score / total) * 100);
+            var grade = 2;
+            var comment = "";
+            var cardClass = "";
+
+            if (percent >= 85) {
+                grade = 5;
+                comment = "Превосходно! Новая лексика усвоена на «отлично».";
+                cardClass = "bg-emerald-50 border-emerald-300 text-emerald-700";
+            } else if (percent >= 70) {
+                grade = 4;
+                comment = "Хороший результат! Посмотри выделенные красным пункты, чтобы исправить недочёты.";
+                cardClass = "bg-blue-50 border-blue-300 text-blue-700";
+            } else if (percent >= 50) {
+                grade = 3;
+                comment = "Удовлетворительно. Повтори слова и грамматические формы и попробуй ещё раз.";
+                cardClass = "bg-amber-50 border-amber-300 text-amber-700";
+            } else {
+                grade = 2;
+                comment = "Пока много ошибок. Изучи правильные ответы выше и нажми «Начать заново».";
+                cardClass = "bg-rose-50 border-rose-300 text-rose-700";
+            }
+
+            var stName = document.getElementById("student-name").value.trim() || "Ученик (имя не указано)";
+            var stClass = document.getElementById("student-class").value.trim() || "9 класс";
+            var studentLabel = stName + ", " + stClass;
+
+            reportString = studentLabel + " — Vocabulary Practice (Grade 9, A2): " + score + "/" + total + " (" + percent + "%), Оценка: " + grade;
+
+            document.getElementById("res-student-tag").textContent = studentLabel;
+            document.getElementById("res-comment").textContent = comment;
+            document.getElementById("res-score").textContent = score + " / " + total;
+            document.getElementById("res-percent").textContent = percent + "%";
+            document.getElementById("res-grade").textContent = grade;
+            document.getElementById("res-grade-card").className = "text-center px-5 py-2.5 rounded-xl border font-bold " + cardClass;
+            document.getElementById("teacher-summary-text").textContent = reportString;
+
+            var resultsBox = document.getElementById("results-box");
+            resultsBox.classList.remove("hidden");
+            resultsBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+
+        // Копирование результата для учителя
+        function copyReport() {
+            if (!reportString) return;
+            var temp = document.createElement("textarea");
+            temp.value = reportString;
+            temp.style.position = "fixed";
+            temp.style.opacity = "0";
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand("copy");
+            document.body.removeChild(temp);
+
+            var btnText = document.getElementById("copy-btn-text");
+            var btn = document.getElementById("btn-copy");
+            btnText.textContent = "Скопировано!";
+            btn.classList.remove("bg-slate-900");
+            btn.classList.add("bg-emerald-600");
+
+            setTimeout(function () {
+                btnText.textContent = "Скопировать результат для учителя";
+                btn.classList.remove("bg-emerald-600");
+                btn.classList.add("bg-slate-900");
+            }, 2500);
+        }
+
+        // Полный сброс рабочего листа
+        function resetWorksheet() {
+            for (var i = 1; i <= 8; i++) {
+                var sel = document.getElementById("t1-q" + i);
+                sel.value = "";
+                sel.classList.remove("state-correct", "state-incorrect");
+                document.getElementById("t1-fb-" + i).classList.add("hidden");
+            }
+            for (var j = 1; j <= 9; j++) {
+                var inp2 = document.getElementById("t2-q" + j);
+                inp2.value = "";
+                inp2.classList.remove("state-correct", "state-incorrect");
+                document.getElementById("t2-fb-" + j).classList.add("hidden");
+                document.getElementById("t2-hint-" + j).classList.add("hidden");
+            }
+            for (var k = 1; k <= 8; k++) {
+                var inp3 = document.getElementById("t3-q" + k);
+                inp3.value = "";
+                inp3.classList.remove("state-correct", "state-incorrect");
+                document.getElementById("t3-fb-" + k).classList.add("hidden");
+            }
+            buildTask4();
+            document.getElementById("results-box").classList.add("hidden");
+            reportString = "";
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        window.onload = function () {
+            buildTask4();
+            if ("speechSynthesis" in window) {
+                window.speechSynthesis.getVoices();
+            }
+        };
+    </script>
+</body>
+</html>
